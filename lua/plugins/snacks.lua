@@ -5,7 +5,7 @@ return {
       sources = {
         explorer = {
           auto_close = true,
-          layout = { preset = "vscode", preview = false },
+          layout = { preset = "dropdown", preview = false },
         },
       },
     },
