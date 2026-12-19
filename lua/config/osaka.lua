@@ -66,6 +66,7 @@ function M.options()
         set("LineNr", { fg = "#795C00" })
         set("CursorLineNr", { fg = "#A13C13", bold = true })
         set("CursorLine", { bg = "#EEE5D1" })
+        set("MatchParen", { fg = "#42575D", bg = "#D7CBB0", bold = true })
         set("Visual", { bg = "#CDC0A1" })
         set("VisualNOS", { bg = "#CDC0A1" })
         set("PmenuSel", { fg = "#2E4248", bg = "#CDC0A1", bold = true })
@@ -73,6 +74,9 @@ function M.options()
         set("FloatBorder", { fg = "#8B7B59", bg = surface })
         set("WhichKeyBorder", { link = "FloatBorder" })
         set("SnacksPickerBorder", { link = "FloatBorder" })
+        for _, name in ipairs({ "TabLine", "TabLineFill", "TabLineSel" }) do
+          highlights[name] = vim.tbl_extend("force", highlights[name] or {}, { bg = "NONE" })
+        end
       end
       for _, name in ipairs({ "LineNr", "CursorLineNr", "SignColumn", "FoldColumn", "CursorLineSign", "CursorLineFold" }) do
         highlights[name] = vim.tbl_extend("force", highlights[name] or {}, { bg = "NONE" })
